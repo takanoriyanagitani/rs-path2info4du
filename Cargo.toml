@@ -1,0 +1,31 @@
+[package]
+name = "rs-path2info4du"
+version = "0.1.0"
+edition = "2024"
+
+exclude = [
+]
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "forbid"
+expect_used = "forbid"
+panic = "forbid"
+
+[profile.release-wasi]
+inherits = "release"
+lto = true
+strip = true
+opt-level = 's'
+codegen-units = 1
+
+[[bin]]
+name = "path2info4du"
+
+[dependencies.time]
+version = "0.3.55"
+default-features = false
+features = [
+]
